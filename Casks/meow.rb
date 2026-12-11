@@ -10,13 +10,7 @@ cask "meow" do
   desc "Status bar app for macOS keyboard and mouse sharing over iroh"
   homepage "https://github.com/trchopan/meow"
 
-  depends_on macos: ">= :ventura"
+  depends_on macos: :ventura
 
   app "Meow.app"
-
-  postflight do
-    system_command "/usr/bin/xattr",
-                   args: ["-dr", "com.apple.quarantine", "#{appdir}/Meow.app"],
-                   sudo: false
-  end
 end
